@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OffPrint  - Elevate Your Everyday Style</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-montserrat { font-family: 'Montserrat', sans-serif; }
+        
+        :root {
+            --primary-pink: #f8d7da;
+            --accent-pink: #e91e63;
+            --soft-beige: #f5f5dc;
+            --ivory: #fffff0;
+            --charcoal: #2c2c2c;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #fdf2f8 0%, #fce7f3 50%, #f3e8ff 100%);
+        }
+        
+        .beige-gradient {
+            background: linear-gradient(135deg, var(--soft-beige) 0%, var(--ivory) 100%);
+        }
+        
+        /* Enhanced Hover Effects */
+        .hover-lift {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+        
+        .category-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(233, 30, 99, 0.2);
+            border-color: var(--accent-pink);
+        }
+        
+        /* Navigation Styles */
+        .nav-link {
+            position: relative;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background: var(--accent-pink);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(45deg, var(--accent-pink), #ff6b9d);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 30, 99, 0.4);
+        }
+        
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-primary:hover::before {
+            left: 100%;
+        }
+        
+        /* Consistent Spacing */
+        .section-spacing {
+            padding: 80px 0;
+        }
+        
+        .container-padding {
+            padding: 0 20px;
+        }
+        
+        .content-spacing {
+            margin-bottom: 40px;
+        }
+        
+        /* Mobile Navigation */
+        .mobile-nav {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 320px;
+            height: 100vh;
+            background: white;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+            transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 1000;
+            padding: 100px 30px 30px;
+        }
+        
+        .mobile-nav.active {
+            right: 0;
+        }
+        
+        .mobile-nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+        
+        .mobile-nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .hamburger {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            padding: 8px;
+        }
+        
+        .hamburger span {
+            width: 28px;
+            height: 3px;
+            background: var(--charcoal);
+            margin: 3px 0;
+            transition: 0.4s;
+            border-radius: 2px;
+        }
+        
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(-45deg) translate(-6px, 7px);
+        }
+        
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(45deg) translate(-6px, -7px);
+        }
+        
+        /* Carousel Styles */
+        .carousel-container {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+        }
+        
+        .carousel-slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+        }
+        
+        .carousel-slide.active {
+            opacity: 1;
+        }
+        
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+        }
+        
+        .carousel-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .carousel-dot.active {
+            background: white;
+            transform: scale(1.2);
+        }
+        
+        /* Sticky Header */
+        .sticky-header {
+            backdrop-filter: blur(15px);
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+        
+        /* Cart Animation */
+        .cart-bounce {
+            animation: cartBounce 0.6s ease;
+        }
+        
+        @keyframes cartBounce {
+            0%, 20%, 60%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-12px);
+            }
+            80% {
+                transform: translateY(-6px);
+            }
+        }
+        
+        /* Modal Animations */
+        .modal-enter {
+            animation: modalSlideIn 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-60px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        /* Page Transition */
+        .page-content {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+        
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(45deg, #fdf2f8, #f3e8ff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .product-card:hover .product-image {
+            transform: scale(1.05);
+        }
+        
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: var(--accent-pink);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+        
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .back-to-top:hover {
+            background: #d81b60;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(233, 30, 99, 0.4);
+        }
+        
+        /* Notification Styles */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 16px 24px;
+            border-radius: 12px;
+            color: white;
+            font-weight: 600;
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background: linear-gradient(45deg, #4caf50, #66bb6a);
+        }
+        
+        .notification.error {
+            background: linear-gradient(45deg, #f44336, #ef5350);
+        }
+    </style>
+</head>
+<body class="font-montserrat text-gray-800 bg-white">
+    <!-- Announcement Bar -->
+    <div class="bg-gray-900 text-white text-center py-3 text-sm font-medium">
+        <div class="container mx-auto container-padding">
+            <span>✨ Free Shipping on Orders Over ₹50 | Use Code: FREESHIP ✨</span>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobileNavOverlay" class="mobile-nav-overlay"></div>
+    
+    <!-- Mobile Navigation -->
+    <nav id="mobileNav" class="mobile-nav">
+        <div class="flex flex-col space-y-8">
+            <a href="#" class="nav-link text-gray-700 hover:text-pink-600 font-medium text-xl" data-page="home">Home</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-pink-600 font-medium text-xl" data-page="shop">Shop</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-pink-600 font-medium text-xl" data-page="dresses">New Arrivals</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-pink-600 font-medium text-xl" data-page="dresses">Dresses</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-pink-600 font-medium text-xl" data-page="tops">Tops</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-pink-600 font-medium text-xl" data-page="accessories">Accessories</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-pink-600 font-medium text-xl" data-page="lookbook">Lookbook</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-pink-600 font-medium text-xl" data-page="about">About Us</a>
+            <a href="#" class="nav-link text-gray-700 hover:text-pink-600 font-medium text-xl" data-page="contact">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header id="header" class="bg-white shadow-sm sticky top-0 z-50 transition-all duration-300">
+        <div class="container mx-auto container-padding">
+            <div class="flex items-center justify-between py-6">
+                <!-- Logo -->
+                <div class="font-playfair text-3xl font-bold text-pink-600 cursor-pointer" data-page="home">
+                    OffPrint 
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="hidden lg:flex space-x-10">
+                    <a href="#" class="nav-link text-gray-700 hover:text-pink-600 transition-colors font-medium" data-page="home">Home</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-pink-600 transition-colors font-medium" data-page="shop">Shop</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-pink-600 transition-colors font-medium" data-page="dresses">New Arrivals</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-pink-600 transition-colors font-medium" data-page="dresses">Dresses</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-pink-600 transition-colors font-medium" data-page="tops">Tops</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-pink-600 transition-colors font-medium" data-page="accessories">Accessories</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-pink-600 transition-colors font-medium" data-page="lookbook">Lookbook</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-pink-600 transition-colors font-medium" data-page="about">About Us</a>
+                    <a href="#" class="nav-link text-gray-700 hover:text-pink-600 transition-colors font-medium" data-page="contact">Contact</a>
+                </nav>
+                
+                <!-- Cart & Mobile Menu -->
+                <div class="flex items-center space-x-6">
+                    <button id="cartBtn" class="relative transition-transform duration-200 hover:scale-110">
+                        <i class="fas fa-shopping-bag text-2xl text-gray-700 hover:text-pink-600 transition-colors"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-pink-500 text-white text-xs rounded-full w-6 h-6 flex items-center justify-center font-semibold">0</span>
+                    </button>
+                    <button id="mobileMenuBtn" class="lg:hidden hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main id="mainContent" class="page-content">
+        <!-- Home Page -->
+        <div id="homePage" class="page active">
+            <!-- Hero Section -->
+            <section class="relative h-screen gradient-bg flex items-center justify-center overflow-hidden">
+                <div class="absolute inset-0 z-0">
+                    <svg class="w-full h-full object-cover opacity-10" viewBox="0 0 400 400" fill="none">
+                        <circle cx="100" cy="100" r="60" fill="#e91e63"/>
+                        <circle cx="320" cy="150" r="40" fill="#f8d7da"/>
+                        <circle cx="200" cy="320" r="50" fill="#fbbf24"/>
+                        <circle cx="380" cy="320" r="30" fill="#e91e63"/>
+                    </svg>
+                </div>
+                
+                <div class="container mx-auto container-padding text-center z-10">
+                    <div class="max-w-5xl mx-auto">
+                        <h1 class="font-playfair text-6xl md:text-8xl font-bold text-gray-800 mb-8">
+                            Elevate Your
+                            <span class="text-pink-600">Everyday Style</span>
+                        </h1>
+                        <p class="text-xl md:text-2xl text-gray-600 mb-12 font-light max-w-3xl mx-auto">
+                            Discover timeless pieces that celebrate your unique beauty and confidence with our curated collection of feminine essentials
+                        </p>
+                        <button class="btn-primary text-white px-12 py-5 rounded-full text-lg font-semibold" data-page="shop">
+                            Shop Now
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Floating Elements -->
+                <div class="absolute top-20 left-10 w-24 h-24 bg-pink-200 rounded-full opacity-60 animate-pulse"></div>
+                <div class="absolute bottom-20 right-10 w-20 h-20 bg-yellow-200 rounded-full opacity-60 animate-pulse" style="animation-delay: 1s;"></div>
+            </section>
+
+            <!-- Featured Categories -->
+            <section class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h2 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Shop by Category</h2>
+                        <p class="text-gray-600 text-xl">Discover your perfect style</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                        <!-- New Arrivals -->
+                        <div class="category-card bg-gradient-to-br from-pink-100 to-pink-200 rounded-3xl p-8 hover-lift" data-category="dresses">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-pink-300 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-sparkles text-3xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">New Arrivals</h3>
+                                <p class="text-gray-600 mb-6">Fresh styles just in</p>
+                                <button class="bg-white text-pink-600 px-6 py-3 rounded-full font-semibold hover:bg-pink-50 transition-colors">
+                                    Explore →
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Dresses -->
+                        <div class="category-card bg-gradient-to-br from-purple-100 to-purple-200 rounded-3xl p-8 hover-lift" data-category="dresses">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-purple-300 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-female text-3xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">Dresses</h3>
+                                <p class="text-gray-600 mb-6">Elegant & versatile</p>
+                                <button class="bg-white text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-purple-50 transition-colors">
+                                    Explore →
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Tops -->
+                        <div class="category-card beige-gradient rounded-3xl p-8 hover-lift" data-category="tops">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-tshirt text-3xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">Tops</h3>
+                                <p class="text-gray-600 mb-6">Chic & comfortable</p>
+                                <button class="bg-white text-yellow-600 px-6 py-3 rounded-full font-semibold hover:bg-yellow-50 transition-colors">
+                                    Explore →
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Accessories -->
+                        <div class="category-card bg-gradient-to-br from-rose-100 to-rose-200 rounded-3xl p-8 hover-lift" data-category="accessories">
+                            <div class="text-center">
+                                <div class="w-20 h-20 bg-rose-300 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <i class="fas fa-gem text-3xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">Accessories</h3>
+                                <p class="text-gray-600 mb-6">Perfect finishing touches</p>
+                                <button class="bg-white text-rose-600 px-6 py-3 rounded-full font-semibold hover:bg-rose-50 transition-colors">
+                                    Explore →
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Lookbook Section -->
+            <section class="section-spacing gradient-bg">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h2 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Style Inspiration</h2>
+                        <p class="text-gray-600 text-xl">Curated looks for every occasion</p>
+                    </div>
+                    
+                    <div class="max-w-4xl mx-auto">
+                        <div class="carousel-container h-96 bg-white rounded-3xl shadow-lg">
+                            <!-- Slide 1 -->
+                            <div class="carousel-slide active flex items-center justify-center bg-gradient-to-br from-pink-200 to-pink-300">
+                                <div class="text-center text-gray-800">
+                                    <div class="text-8xl mb-4">👗</div>
+                                    <h3 class="font-playfair text-3xl font-bold mb-2">Office Chic</h3>
+                                    <p class="text-lg">Professional yet feminine</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Slide 2 -->
+                            <div class="carousel-slide flex items-center justify-center bg-gradient-to-br from-purple-200 to-purple-300">
+                                <div class="text-center text-gray-800">
+                                    <div class="text-8xl mb-4">🌸</div>
+                                    <h3 class="font-playfair text-3xl font-bold mb-2">Weekend Casual</h3>
+                                    <p class="text-lg">Effortless everyday style</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Slide 3 -->
+                            <div class="carousel-slide flex items-center justify-center beige-gradient">
+                                <div class="text-center text-gray-800">
+                                    <div class="text-8xl mb-4">✨</div>
+                                    <h3 class="font-playfair text-3xl font-bold mb-2">Date Night</h3>
+                                    <p class="text-lg">Romantic evening elegance</p>
+                                </div>
+                            </div>
+                            
+                            <!-- Carousel Dots -->
+                            <div class="carousel-dots">
+                                <div class="carousel-dot active" data-slide="0"></div>
+                                <div class="carousel-dot" data-slide="1"></div>
+                                <div class="carousel-dot" data-slide="2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h2 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">What Our Customers Say</h2>
+                        <p class="text-gray-600 text-xl">Real reviews from real women</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                        <div class="bg-pink-50 rounded-3xl p-8 hover-lift">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-pink-300 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                    S
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg">Sarah M.</h4>
+                                    <div class="flex text-yellow-400 text-lg">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 italic text-lg">"Absolutely love the quality and style! The dresses fit perfectly and make me feel so confident."</p>
+                        </div>
+                        
+                        <div class="bg-purple-50 rounded-3xl p-8 hover-lift">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-purple-300 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                    E
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg">Emma L.</h4>
+                                    <div class="flex text-yellow-400 text-lg">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 italic text-lg">"The customer service is amazing and the clothes are even better in person. Such beautiful pieces!"</p>
+                        </div>
+                        
+                        <div class="bg-yellow-50 rounded-3xl p-8 hover-lift">
+                            <div class="flex items-center mb-6">
+                                <div class="w-16 h-16 bg-yellow-300 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4">
+                                    M
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold text-lg">Maya K.</h4>
+                                    <div class="flex text-yellow-400 text-lg">
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="text-gray-700 italic text-lg">"Finally found a brand that understands modern women - style, comfort, and quality all in one!"</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Instagram Feed -->
+            <section class="section-spacing gradient-bg">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h2 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Follow @OffPrint</h2>
+                        <p class="text-gray-600 text-xl">Get inspired by our community</p>
+                    </div>
+                    
+                    <div class="overflow-x-auto">
+                        <div class="flex space-x-6 pb-4" style="width: max-content;">
+                            <div class="w-80 h-80 bg-gradient-to-br from-pink-200 to-pink-300 rounded-3xl flex items-center justify-center hover-lift cursor-pointer">
+                                <span class="text-8xl">📸</span>
+                            </div>
+                            <div class="w-80 h-80 bg-gradient-to-br from-purple-200 to-purple-300 rounded-3xl flex items-center justify-center hover-lift cursor-pointer">
+                                <span class="text-8xl">👗</span>
+                            </div>
+                            <div class="w-80 h-80 beige-gradient rounded-3xl flex items-center justify-center hover-lift cursor-pointer">
+                                <span class="text-8xl">✨</span>
+                            </div>
+                            <div class="w-80 h-80 bg-gradient-to-br from-rose-200 to-rose-300 rounded-3xl flex items-center justify-center hover-lift cursor-pointer">
+                                <span class="text-8xl">🌸</span>
+                            </div>
+                            <div class="w-80 h-80 bg-gradient-to-br from-indigo-200 to-indigo-300 rounded-3xl flex items-center justify-center hover-lift cursor-pointer">
+                                <span class="text-8xl">💫</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Newsletter Signup -->
+            <section class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="max-w-3xl mx-auto text-center">
+                        <h2 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Stay in Style</h2>
+                        <p class="text-gray-600 text-xl mb-12">Subscribe to our newsletter and get 10% off your first order</p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto mb-8">
+                            <input id="newsletterEmail" type="email" placeholder="Enter your email" class="flex-1 px-8 py-5 rounded-full border-2 border-gray-200 focus:outline-none focus:border-pink-500 transition-colors text-lg">
+                            <button id="newsletterBtn" class="btn-primary text-white px-10 py-5 rounded-full font-semibold text-lg">
+                                Subscribe
+                            </button>
+                        </div>
+                        
+                        <p class="text-gray-500">No spam, just style updates and exclusive offers</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Category Pages -->
+        <div id="newArrivalsPage" class="page hidden">
+            <div class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">New Arrivals</h1>
+                        <p class="text-gray-600 text-xl">Fresh styles just in - be the first to wear them</p>
+                    </div>
+                    
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="product-image">👗</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Floral Midi Dress</h3>
+                                <p class="text-gray-600 mb-4">Perfect for spring occasions</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹6,890</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">👚</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Silk Blouse</h3>
+                                <p class="text-gray-600 mb-4">Elegant and versatile</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹5,025</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">👖</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">High-Waist Jeans</h3>
+                                <p class="text-gray-600 mb-4">Classic fit, modern style</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹6,030</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">🧥</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Cropped Blazer</h3>
+                                <p class="text-gray-600 mb-4">Professional chic</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹9,675</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">👠</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Block Heel Pumps</h3>
+                                <p class="text-gray-600 mb-4">Comfort meets style</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹7,345</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">👜</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Crossbody Bag</h3>
+                                <p class="text-gray-600 mb-4">Perfect everyday companion</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹4,255</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dresses Page -->
+        <div id="dressesPage" class="page hidden">
+            <div class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Dresses</h1>
+                        <p class="text-gray-600 text-xl">Elegant and versatile pieces for every occasion</p>
+                    </div>
+                    
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="product-image">👗</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Maxi Dress</h3>
+                                <p class="text-gray-600 mb-4">Flowing and feminine</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹7,580</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">💃</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Cocktail Dress</h3>
+                                <p class="text-gray-600 mb-4">Perfect for evening events</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹11,215</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">🌸</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Wrap Dress</h3>
+                                <p class="text-gray-600 mb-4">Flattering and comfortable</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹5,805</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">✨</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Little Black Dress</h3>
+                                <p class="text-gray-600 mb-4">Timeless classic</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹8,515</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">🌺</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Summer Sundress</h3>
+                                <p class="text-gray-600 mb-4">Light and breezy</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹5,265</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">💫</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Midi Dress</h3>
+                                <p class="text-gray-600 mb-4">Perfect length for any occasion</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹6,575</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tops Page -->
+        <div id="topsPage" class="page hidden">
+            <div class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Tops</h1>
+                        <p class="text-gray-600 text-xl">Chic and comfortable pieces for your wardrobe</p>
+                    </div>
+                    
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="product-image">👚</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Silk Camisole</h3>
+                                <p class="text-gray-600 mb-4">Luxurious and versatile</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹4,485</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">🎽</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Cotton Tank Top</h3>
+                                <p class="text-gray-600 mb-4">Everyday essential</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹2,475</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">🌟</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Lace Blouse</h3>
+                                <p class="text-gray-600 mb-4">Romantic and elegant</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹5,570</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">🎀</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Bow Tie Blouse</h3>
+                                <p class="text-gray-600 mb-4">Feminine and chic</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹5,025</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">🌸</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Floral Print Top</h3>
+                                <p class="text-gray-600 mb-4">Perfect for spring</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">$48</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">✨</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Sequin Top</h3>
+                                <p class="text-gray-600 mb-4">For special occasions</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">$88</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Accessories Page -->
+        <div id="accessoriesPage" class="page hidden">
+            <div class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Accessories</h1>
+                        <p class="text-gray-600 text-xl">Perfect finishing touches for every outfit</p>
+                    </div>
+                    
+                    <div class="product-grid">
+                        <div class="product-card">
+                            <div class="product-image">👜</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Leather Handbag</h3>
+                                <p class="text-gray-600 mb-4">Timeless elegance</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹9,675</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">💍</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Statement Ring</h3>
+                                <p class="text-gray-600 mb-4">Bold and beautiful</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">$45</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">🕶️</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Designer Sunglasses</h3>
+                                <p class="text-gray-600 mb-4">Chic and protective</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹6,575</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">🧣</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Silk Scarf</h3>
+                                <p class="text-gray-600 mb-4">Versatile luxury</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹5,265</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">⌚</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Gold Watch</h3>
+                                <p class="text-gray-600 mb-4">Elegant timepiece</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">$195</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">📿</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Pearl Necklace</h3>
+                                <p class="text-gray-600 mb-4">Classic sophistication</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">$155</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Shop Page -->
+        <div id="shopPage" class="page hidden">
+            <div class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Shop All</h1>
+                        <p class="text-gray-600 text-xl">Discover our complete collection</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+                        <div class="category-card bg-gradient-to-br from-pink-100 to-pink-200 rounded-3xl p-6 hover-lift" data-category="dresses">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-pink-300 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-sparkles text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-xl font-bold text-gray-800 mb-2">New Arrivals</h3>
+                                <p class="text-gray-600 text-sm">Fresh styles</p>
+                            </div>
+                        </div>
+                        
+                        <div class="category-card bg-gradient-to-br from-purple-100 to-purple-200 rounded-3xl p-6 hover-lift" data-category="dresses">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-purple-300 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-female text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-xl font-bold text-gray-800 mb-2">Dresses</h3>
+                                <p class="text-gray-600 text-sm">Elegant pieces</p>
+                            </div>
+                        </div>
+                        
+                        <div class="category-card beige-gradient rounded-3xl p-6 hover-lift" data-category="tops">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-tshirt text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-xl font-bold text-gray-800 mb-2">Tops</h3>
+                                <p class="text-gray-600 text-sm">Chic essentials</p>
+                            </div>
+                        </div>
+                        
+                        <div class="category-card bg-gradient-to-br from-rose-100 to-rose-200 rounded-3xl p-6 hover-lift" data-category="accessories">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-rose-300 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-gem text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-xl font-bold text-gray-800 mb-2">Accessories</h3>
+                                <p class="text-gray-600 text-sm">Perfect touches</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-grid">
+                        <!-- Featured products from all categories -->
+                        <div class="product-card">
+                            <div class="product-image">👗</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Bestseller Dress</h3>
+                                <p class="text-gray-600 mb-4">Customer favorite</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹7,345</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">👚</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Essential Blouse</h3>
+                                <p class="text-gray-600 mb-4">Wardrobe staple</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹4,485</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">👜</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Designer Bag</h3>
+                                <p class="text-gray-600 mb-4">Luxury accessory</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹11,215</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="product-card">
+                            <div class="product-image">💍</div>
+                            <div class="p-6">
+                                <h3 class="font-playfair text-xl font-semibold mb-2">Gold Jewelry</h3>
+                                <p class="text-gray-600 mb-4">Elegant accent</p>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-2xl font-bold text-pink-600">₹5,805</span>
+                                    <button class="btn-primary text-white px-6 py-2 rounded-full font-semibold text-sm add-to-cart">
+                                        Add to Cart
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lookbook Page -->
+        <div id="lookbookPage" class="page hidden">
+            <div class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Lookbook</h1>
+                        <p class="text-gray-600 text-xl">Style inspiration for every occasion</p>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-gradient-to-br from-pink-200 to-pink-300 rounded-3xl p-8 hover-lift">
+                            <div class="text-center">
+                                <div class="text-8xl mb-6">👗</div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">Office Chic</h3>
+                                <p class="text-gray-600 mb-6">Professional yet feminine looks for the workplace</p>
+                                <button class="bg-white text-pink-600 px-6 py-3 rounded-full font-semibold hover:bg-pink-50 transition-colors">
+                                    Shop the Look
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-purple-200 to-purple-300 rounded-3xl p-8 hover-lift">
+                            <div class="text-center">
+                                <div class="text-8xl mb-6">🌸</div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">Weekend Casual</h3>
+                                <p class="text-gray-600 mb-6">Effortless styles for your downtime</p>
+                                <button class="bg-white text-purple-600 px-6 py-3 rounded-full font-semibold hover:bg-purple-50 transition-colors">
+                                    Shop the Look
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="beige-gradient rounded-3xl p-8 hover-lift">
+                            <div class="text-center">
+                                <div class="text-8xl mb-6">✨</div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">Date Night</h3>
+                                <p class="text-gray-600 mb-6">Romantic and elegant evening wear</p>
+                                <button class="bg-white text-yellow-600 px-6 py-3 rounded-full font-semibold hover:bg-yellow-50 transition-colors">
+                                    Shop the Look
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-rose-200 to-rose-300 rounded-3xl p-8 hover-lift">
+                            <div class="text-center">
+                                <div class="text-8xl mb-6">🌺</div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">Summer Vibes</h3>
+                                <p class="text-gray-600 mb-6">Light and breezy seasonal styles</p>
+                                <button class="bg-white text-rose-600 px-6 py-3 rounded-full font-semibold hover:bg-rose-50 transition-colors">
+                                    Shop the Look
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-indigo-200 to-indigo-300 rounded-3xl p-8 hover-lift">
+                            <div class="text-center">
+                                <div class="text-8xl mb-6">💫</div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">Special Events</h3>
+                                <p class="text-gray-600 mb-6">Glamorous pieces for memorable occasions</p>
+                                <button class="bg-white text-indigo-600 px-6 py-3 rounded-full font-semibold hover:bg-indigo-50 transition-colors">
+                                    Shop the Look
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-green-200 to-green-300 rounded-3xl p-8 hover-lift">
+                            <div class="text-center">
+                                <div class="text-8xl mb-6">🍃</div>
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-4">Eco-Friendly</h3>
+                                <p class="text-gray-600 mb-6">Sustainable fashion choices</p>
+                                <button class="bg-white text-green-600 px-6 py-3 rounded-full font-semibold hover:bg-green-50 transition-colors">
+                                    Shop the Look
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- About Page -->
+        <div id="aboutPage" class="page hidden">
+            <div class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">About OffPrint </h1>
+                        <p class="text-gray-600 text-xl max-w-3xl mx-auto">We believe every woman deserves to feel confident, beautiful, and authentically herself</p>
+                    </div>
+                    
+                    <div class="max-w-4xl mx-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16">
+                            <div>
+                                <h2 class="font-playfair text-3xl font-bold text-gray-800 mb-6">Our Story</h2>
+                                <p class="text-gray-600 text-lg mb-6">Founded in 2020, OffPrint  was born from a passion for creating timeless, elegant pieces that celebrate the modern woman. We believe that fashion should be both beautiful and accessible, empowering women to express their unique style with confidence.</p>
+                                <p class="text-gray-600 text-lg">Our carefully curated collections blend classic silhouettes with contemporary trends, ensuring that every piece in your wardrobe works seamlessly together.</p>
+                            </div>
+                            <div class="bg-gradient-to-br from-pink-200 to-pink-300 rounded-3xl h-80 flex items-center justify-center">
+                                <span class="text-8xl">👩‍💼</span>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                            <div class="text-center bg-pink-50 rounded-3xl p-8">
+                                <div class="w-16 h-16 bg-pink-300 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-heart text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-xl font-bold text-gray-800 mb-4">Quality First</h3>
+                                <p class="text-gray-600">We source only the finest materials and work with skilled artisans to ensure every piece meets our high standards.</p>
+                            </div>
+                            
+                            <div class="text-center bg-purple-50 rounded-3xl p-8">
+                                <div class="w-16 h-16 bg-purple-300 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-leaf text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-xl font-bold text-gray-800 mb-4">Sustainable</h3>
+                                <p class="text-gray-600">We're committed to ethical production practices and sustainable fashion that's better for you and the planet.</p>
+                            </div>
+                            
+                            <div class="text-center bg-yellow-50 rounded-3xl p-8">
+                                <div class="w-16 h-16 bg-yellow-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-users text-2xl text-white"></i>
+                                </div>
+                                <h3 class="font-playfair text-xl font-bold text-gray-800 mb-4">Community</h3>
+                                <p class="text-gray-600">We celebrate women of all shapes, sizes, and backgrounds, creating a inclusive community of style enthusiasts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contactPage" class="page hidden">
+            <div class="section-spacing bg-white">
+                <div class="container mx-auto container-padding">
+                    <div class="text-center content-spacing">
+                        <h1 class="font-playfair text-5xl md:text-6xl font-bold text-gray-800 mb-6">Contact Us</h1>
+                        <p class="text-gray-600 text-xl">We'd love to hear from you</p>
+                    </div>
+                    
+                    <div class="max-w-4xl mx-auto">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                            <div>
+                                <h2 class="font-playfair text-3xl font-bold text-gray-800 mb-8">Get in Touch</h2>
+                                
+                                <div class="space-y-6">
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-pink-300 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-envelope text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-800">Email</h3>
+                                            <p class="text-gray-600">hello@OffPrint.com</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-purple-300 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-phone text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-800">Phone</h3>
+                                            <p class="text-gray-600">1-800-OffPrint-FM</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-map-marker-alt text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-800">Address</h3>
+                                            <p class="text-gray-600">123 Fashion Ave, New York, NY 10001</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex items-center">
+                                        <div class="w-12 h-12 bg-rose-300 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-clock text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="font-semibold text-gray-800">Hours</h3>
+                                            <p class="text-gray-600">Mon-Fri: 9AM-6PM EST</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-gradient-to-br from-pink-50 to-purple-50 rounded-3xl p-8">
+                                <h3 class="font-playfair text-2xl font-bold text-gray-800 mb-6">Send us a Message</h3>
+                                <form class="space-y-4">
+                                    <div>
+                                        <input type="text" placeholder="Your Name" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-pink-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <input type="email" placeholder="Your Email" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-pink-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <input type="text" placeholder="Subject" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-pink-500 transition-colors">
+                                    </div>
+                                    <div>
+                                        <textarea placeholder="Your Message" rows="5" class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:border-pink-500 transition-colors resize-none"></textarea>
+                                    </div>
+                                    <button type="submit" class="w-full btn-primary text-white py-3 rounded-lg font-semibold">
+                                        Send Message
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white section-spacing">
+        <div class="container mx-auto container-padding">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div>
+                    <div class="font-playfair text-3xl font-bold text-pink-400 mb-6">OffPrint </div>
+                    <p class="text-gray-400 mb-6">Elevating women's style with timeless, elegant pieces that celebrate confidence and femininity.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-pink-400 transition-all duration-300 hover:scale-110"><i class="fab fa-instagram text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400 transition-all duration-300 hover:scale-110"><i class="fab fa-facebook text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400 transition-all duration-300 hover:scale-110"><i class="fab fa-pinterest text-2xl"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-pink-400 transition-all duration-300 hover:scale-110"><i class="fab fa-tiktok text-2xl"></i></a>
+                    </div>
+                </div>
+                
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="font-semibold text-xl mb-6">Quick Links</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="nav-link text-gray-400 hover:text-white transition-colors" data-page="about">About Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Size Guide</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Shipping Info</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Returns</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">FAQ</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Care -->
+                <div>
+                    <h3 class="font-semibold text-xl mb-6">Customer Care</h3>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="nav-link text-gray-400 hover:text-white transition-colors" data-page="contact">Contact Us</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Track Your Order</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Privacy Policy</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-white transition-colors">Accessibility</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Newsletter -->
+                <div>
+                    <h3 class="font-semibold text-xl mb-6">Stay Connected</h3>
+                    <p class="text-gray-400 mb-4">Subscribe for exclusive offers and style updates</p>
+                    <div class="flex mb-4">
+                        <input type="email" placeholder="Your email" class="bg-gray-800 text-white px-4 py-3 rounded-l-lg flex-1 focus:outline-none focus:bg-gray-700 transition-colors">
+                        <button class="btn-primary px-6 py-3 rounded-r-lg transition-colors">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="space-y-2 text-gray-400 text-sm">
+                        <p><i class="fas fa-envelope mr-2"></i> hello@OffPrint.com</p>
+                        <p><i class="fas fa-phone mr-2"></i> 1-800-OffPrint-FM</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400">
+                <p>&copy; 2024 OffPrint . All rights reserved. Made with 💖 for stylish women everywhere.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <div id="backToTop" class="back-to-top">
+        <i class="fas fa-arrow-up text-xl"></i>
+    </div>
+
+    <!-- Newsletter Modal -->
+    <div id="newsletterModal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl p-8 max-w-md mx-4 modal-enter">
+            <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-gray-600 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="text-center">
+                <div class="w-20 h-20 bg-pink-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                    <i class="fas fa-gift text-pink-600 text-3xl"></i>
+                </div>
+                <h3 class="font-playfair text-3xl font-bold text-gray-800 mb-4">Stay in Style!</h3>
+                <p class="text-gray-600 mb-8">Subscribe for 10% off your first order and exclusive style updates</p>
+                <div class="space-y-4">
+                    <input id="modalEmail" type="email" placeholder="Enter your email" class="w-full px-6 py-4 rounded-full border-2 border-gray-200 focus:outline-none focus:border-pink-500 transition-colors">
+                    <button id="modalSubscribe" class="w-full btn-primary text-white py-4 rounded-full font-semibold text-lg">
+                        Claim My 10% Off
+                    </button>
+                </div>
+                <p class="text-xs text-gray-500 mt-4">No spam, just style updates and exclusive offers</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Variables
+        let cartCount = 0;
+        let currentSlide = 0;
+        const totalSlides = 3;
+        let currentPage = 'home';
+
+        // Page Navigation System
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.add('hidden');
+                page.classList.remove('active');
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(pageId + 'Page');
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+                targetPage.classList.add('active');
+                currentPage = pageId;
+                
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                
+                // Close mobile nav if open
+                closeMobileNav();
+            }
+        }
+
+        // Navigation Event Listeners
+        document.addEventListener('click', function(e) {
+            const target = e.target.closest('[data-page]');
+            if (target) {
+                e.preventDefault();
+                const page = target.getAttribute('data-page');
+                showPage(page);
+            }
+            
+            const categoryTarget = e.target.closest('[data-category]');
+            if (categoryTarget) {
+                e.preventDefault();
+                const category = categoryTarget.getAttribute('data-category');
+                showPage(category.replace('-', ''));
+            }
+        });
+
+        // Mobile Navigation
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileNav = document.getElementById('mobileNav');
+        const mobileNavOverlay = document.getElementById('mobileNavOverlay');
+        
+        function toggleMobileNav() {
+            mobileMenuBtn.classList.toggle('active');
+            mobileNav.classList.toggle('active');
+            mobileNavOverlay.classList.toggle('active');
+            document.body.style.overflow = mobileNav.classList.contains('active') ? 'hidden' : '';
+        }
+        
+        function closeMobileNav() {
+            mobileMenuBtn.classList.remove('active');
+            mobileNav.classList.remove('active');
+            mobileNavOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+        
+        mobileMenuBtn.addEventListener('click', toggleMobileNav);
+        mobileNavOverlay.addEventListener('click', closeMobileNav);
+
+        // Carousel Functionality
+        function showSlide(index) {
+            const slides = document.querySelectorAll('.carousel-slide');
+            const dots = document.querySelectorAll('.carousel-dot');
+            
+            slides.forEach((slide, i) => {
+                slide.classList.toggle('active', i === index);
+            });
+            
+            dots.forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            showSlide(currentSlide);
+        }
+        
+        // Auto-advance carousel
+        setInterval(nextSlide, 5000);
+        
+        // Carousel dot navigation
+        document.querySelectorAll('.carousel-dot').forEach((dot, index) => {
+            dot.addEventListener('click', () => {
+                currentSlide = index;
+                showSlide(currentSlide);
+            });
+        });
+
+        // Cart Functionality
+        function updateCartCount() {
+            const cartCountElement = document.getElementById('cartCount');
+            cartCountElement.textContent = cartCount;
+            
+            // Add bounce animation
+            const cartBtn = document.getElementById('cartBtn');
+            cartBtn.classList.add('cart-bounce');
+            setTimeout(() => {
+                cartBtn.classList.remove('cart-bounce');
+            }, 600);
+        }
+        
+        function addToCart(itemName = 'item') {
+            cartCount++;
+            updateCartCount();
+            showNotification(`Added ${itemName} to cart!`, 'success');
+        }
+        
+        // Add to cart button functionality
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('add-to-cart')) {
+                e.preventDefault();
+                const productCard = e.target.closest('.product-card');
+                const itemName = productCard ? productCard.querySelector('h3').textContent : 'item';
+                addToCart(itemName);
+            }
+        });
+
+        // Newsletter Functionality
+        const newsletterModal = document.getElementById('newsletterModal');
+        const closeModal = document.getElementById('closeModal');
+        const modalSubscribe = document.getElementById('modalSubscribe');
+        const newsletterBtn = document.getElementById('newsletterBtn');
+        
+        function showNewsletterModal() {
+            newsletterModal.classList.remove('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = 'hidden';
+        }
+        
+        function hideNewsletterModal() {
+            newsletterModal.classList.add('opacity-0', 'pointer-events-none');
+            document.body.style.overflow = '';
+        }
+        
+        function subscribeNewsletter(email) {
+            if (email && email.includes('@')) {
+                showNotification('Successfully subscribed to newsletter!', 'success');
+                hideNewsletterModal();
+                return true;
+            } else {
+                showNotification('Please enter a valid email address', 'error');
+                return false;
+            }
+        }
+        
+        // Newsletter modal events
+        closeModal.addEventListener('click', hideNewsletterModal);
+        newsletterModal.addEventListener('click', function(e) {
+            if (e.target === newsletterModal) {
+                hideNewsletterModal();
+            }
+        });
+        
+        modalSubscribe.addEventListener('click', function() {
+            const email = document.getElementById('modalEmail').value;
+            subscribeNewsletter(email);
+        });
+        
+        // Newsletter button in footer
+        if (newsletterBtn) {
+            newsletterBtn.addEventListener('click', function() {
+                const email = document.getElementById('newsletterEmail').value;
+                subscribeNewsletter(email);
+            });
+        }
+
+        // Notification System
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            // Show notification
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 100);
+            
+            // Hide and remove notification
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    notification.remove();
+                }, 400);
+            }, 3000);
+        }
+
+        // Sticky Header
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                header.classList.add('sticky-header');
+            } else {
+                header.classList.remove('sticky-header');
+            }
+        });
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                backToTopBtn.classList.add('visible');
+            } else {
+                backToTopBtn.classList.remove('visible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Show newsletter modal after delay (only on home page)
+        let modalShown = false;
+        setTimeout(function() {
+            if (currentPage === 'home' && !modalShown) {
+                showNewsletterModal();
+                modalShown = true;
+            }
+        }, 5000);
+
+        // Show newsletter modal on scroll (alternative trigger)
+        window.addEventListener('scroll', function() {
+            if (!modalShown && window.scrollY > window.innerHeight * 1.5 && currentPage === 'home') {
+                setTimeout(showNewsletterModal, 1000);
+                modalShown = true;
+            }
+        });
+
+        // Initialize cart count
+        updateCartCount();
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Contact form submission
+        document.addEventListener('submit', function(e) {
+            if (e.target.tagName === 'FORM') {
+                e.preventDefault();
+                showNotification('Thank you for your message! We\'ll get back to you soon.', 'success');
+                e.target.reset();
+            }
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            showPage('home');
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'98075ea761a77eec',t:'MTc1ODA5OTE3MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
